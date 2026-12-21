@@ -1,6 +1,6 @@
 [package]
 name = "bananav"
-description = "BananaV — video editor."
+description = "AppleV — video editor."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
