@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=BananaV
-Comment=Video editor
+Name=AppleV
+Comment=AppleV video editor
 Exec=bananav %f
 Icon=bananav
 Terminal=false
