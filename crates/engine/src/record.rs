@@ -32,7 +32,7 @@ pub struct InputDevice {
 pub fn input_devices() -> Vec<InputDevice> {
     let host = cpal::default_host();
     let name_of = |d: &cpal::Device| d.description().ok().map(|d| d.name().to_string());
-    let default = host.default_input_device().and_then(|d| name_of(&d));
+    let default = crate::audio_device::default_input(&host).and_then(|d| name_of(&d));
     let mut out: Vec<InputDevice> = host
         .input_devices()
         .map(|devices| {
@@ -148,12 +148,12 @@ pub(crate) struct Recorder {
 fn open_device(name: &str) -> Option<cpal::Device> {
     let host = cpal::default_host();
     if name.is_empty() {
-        return host.default_input_device();
+        return crate::audio_device::default_input(&host);
     }
     host.input_devices()
         .ok()?
         .find(|d| d.description().is_ok_and(|x| x.name() == name))
-        .or_else(|| host.default_input_device())
+        .or_else(|| crate::audio_device::default_input(&host))
 }
 
 /// The date and time now (UTC) as Broadcast Wave writes them.
