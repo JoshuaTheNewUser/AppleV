@@ -338,7 +338,8 @@ impl Output {
 
     /// The name of the system's default output now.
     pub(crate) fn default_name() -> Option<String> {
-        let device = cpal::default_host().default_output_device()?;
+        let host = cpal::default_host();
+        let device = crate::audio_device::default_output(&host)?;
         device.description().ok().map(|d| d.name().to_string())
     }
 }
@@ -562,7 +563,7 @@ fn open_output(
             .find(|d| d.description().is_ok_and(|x| x.name() == name))
     });
     let device = named
-        .or_else(|| host.default_output_device())
+        .or_else(|| crate::audio_device::default_output(&host))
         .ok_or("no audio output device")?;
     let name = device
         .description()
