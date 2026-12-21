@@ -18,8 +18,8 @@ Requirements
   Windows "N" editions, install the Media Feature Pack.
 
 Command line and AI agents
-- applev-cli.exe, beside AppleV.exe, is AppleV's command line: from a
-  terminal, "applev-cli help" lists its commands (project info, render,
+- bananav-cli.exe, beside AppleV.exe, is AppleV's command line: from a
+  terminal, "bananav-cli help" lists its commands (project info, render,
   a frame as a picture, every editing tool). Its results come as JSON.
 - AI agents edit projects through the Model Context Protocol: their
   program starts "AppleV.exe mcp" (a project of their own), or
