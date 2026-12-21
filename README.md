@@ -2,11 +2,11 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/brand/bananav-logo-transparent.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/brand/bananav-icon.svg">
-    <img src="docs/brand/bananav-icon.svg" alt="BananaV's logo: a banana and the bar of a V" width="168">
+    <img src="docs/brand/bananav-icon.svg" alt="AppleV's logo: a banana and the bar of a V" width="168">
   </picture>
 </p>
 
-<h1 align="center">BananaV</h1>
+<h1 align="center">AppleV</h1>
 
 <p align="center">
   <strong>A free and open-source video editor for Windows, macOS and Linux, written in Rust.</strong>
@@ -14,9 +14,9 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue"></a>
-  <a href="https://github.com/acasoq-web/BananaV/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/acasoq-web/BananaV/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/acasoq-web/AppleV/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/acasoq-web/AppleV/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://discord.gg/vtC7Yasz98"><img alt="Chat on Discord" src="https://img.shields.io/badge/chat-Discord-5865F2"></a>
-  <a href="https://github.com/acasoq-web/BananaV/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/acasoq-web/BananaV?include_prereleases&sort=semver"></a>
+  <a href="https://github.com/acasoq-web/AppleV/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/acasoq-web/AppleV?include_prereleases&sort=semver"></a>
 </p>
 
 <p align="center">
@@ -29,10 +29,10 @@
 </p>
 
 <p align="center">
-  <img src="site/assets/img/screen-main.png" alt="BananaV's main window: the Video FX chooser with Add Noise's presets, the Video Preview, the Master Bus and a timeline of generated media" width="900">
+  <img src="site/assets/img/screen-main.png" alt="AppleV's main window: the Video FX chooser with Add Noise's presets, the Video Preview, the Master Bus and a timeline of generated media" width="900">
 </p>
 
-BananaV is a non-linear video editor built around a track-based timeline:
+AppleV is a non-linear video editor built around a track-based timeline:
 events on video and audio tracks, envelopes and keyframes, effects at every
 level (media, event, track and output), and a workflow you can drive from the
 keyboard. It is written from scratch in Rust: its compositing, audio mixing,
@@ -46,8 +46,8 @@ Polish, Czech, Hungarian, Swedish, Turkish, Thai, Korean and Arabic.
 effects, 38 generators and 82 transitions, over 700 presets) drawn on the
 graphics card; a command line and an MCP server for
 AI agents; the preview's speed changed as it plays with voices keeping their
-pitch; SVG drawings, more MOV files, BananaV Mods and faster, steadier
-renders. BananaV has not reached 1.0, so save
+pitch; SVG drawings, more MOV files, AppleV Mods and faster, steadier
+renders. AppleV has not reached 1.0, so save
 often: see the
 [changelog](CHANGELOG.md) for what changed in each version and the
 [roadmap](docs/ROADMAP.md) for what comes next.
@@ -55,14 +55,14 @@ often: see the
 ## Download
 
 Get the latest version from the
-**[Releases page](https://github.com/acasoq-web/BananaV/releases)**:
+**[Releases page](https://github.com/acasoq-web/AppleV/releases)**:
 
 | System | Package | How to run |
 |---|---|---|
-| Windows 10 or 11 (x64, ARM64) | `BananaV-…-windows-x64-setup.exe`, `…-windows-arm64-setup.exe` | Open the installer and follow the steps: no administrator password needed. |
-| Windows, without installing | `BananaV-…-windows-x64.zip`, `…-windows-arm64.zip` | Unzip and run `BananaV.exe`. |
-| Linux, glibc 2.35 or newer (x64, ARM64) | `BananaV-…-linux-x64.AppImage`, `…-linux-arm64.AppImage` | `chmod +x` the AppImage and run it. |
-| macOS 11 or later (Apple's chips and Intel, one app) — **experimental** | `BananaV-…-macos-universal.dmg` | Open the disk image and drag BananaV into Applications. If macOS stops it the first time, open it anyway from System Settings › Privacy & Security. Not yet tried on our own Macs: tell us what works and what does not. |
+| Windows 10 or 11 (x64, ARM64) | `AppleV-…-windows-x64-setup.exe`, `…-windows-arm64-setup.exe` | Open the installer and follow the steps: no administrator password needed. |
+| Windows, without installing | `AppleV-…-windows-x64.zip`, `…-windows-arm64.zip` | Unzip and run `AppleV.exe`. |
+| Linux, glibc 2.35 or newer (x64, ARM64) | `AppleV-…-linux-x64.AppImage`, `…-linux-arm64.AppImage` | `chmod +x` the AppImage and run it. |
+| macOS 11 or later (Apple's chips and Intel, one app) — **experimental** | `AppleV-…-macos-universal.dmg` | Open the disk image and drag AppleV into Applications. If macOS stops it the first time, open it anyway from System Settings › Privacy & Security. Not yet tried on our own Macs: tell us what works and what does not. |
 
 You need a graphics card with Direct3D 12, Vulkan or OpenGL. The builds are not
 signed yet: if Windows warns you, choose **More info**, then **Run anyway**. Each
@@ -80,24 +80,24 @@ package has a README with the details and the licenses of what it includes.
   blur by optical flow; transitions (62 from the GL Transitions collection
   among them), titles and text, generated media.
 - **Effects** — about 120 video effects, transitions and generators of
-  BananaV's own (blurs, color, light and film looks, lens correction, mesh
+  AppleV's own (blurs, color, light and film looks, lens correction, mesh
   warp, 360° video, AI/ML-style smoothing, sharpening and dehazing…), most
   of them drawn on the graphics card.
 - **Color** — a color grading panel (wheels, curves, HSL, levels, white
   balance, Camera and Look LUTs from `.cube` files, Export LUT), video scopes,
-  and ACES 1.3 color management through BananaV's own OpenColorIO
+  and ACES 1.3 color management through AppleV's own OpenColorIO
   implementation.
-- **Audio** — 51 audio effects of BananaV's own (equalizers, dynamics, reverbs,
+- **Audio** — 51 audio effects of AppleV's own (equalizers, dynamics, reverbs,
   delays, modulation, distortion, pitch and time, restoration), each with its
   panel and factory presets; a mixing console with busses and assignable effect
   chains, volume, pan and effect automation, 5.1 surround panning, auto ducking,
   loudness meters (EBU R 128), beat and tempo detection.
 - **Plug-ins** — an OpenFX 1.5 host for video effects, transitions and
-  generators, and a VST 3 host for audio effects. BananaV's own video effects
-  are OpenFX plug-ins too, also built as `BananaV.ofx` for other OpenFX hosts.
+  generators, and a VST 3 host for audio effects. AppleV's own video effects
+  are OpenFX plug-ins too, also built as `AppleV.ofx` for other OpenFX hosts.
 - **Media** — most video and audio through the system's codecs (Media
   Foundation on Windows, FFmpeg on Linux), decoded and encoded on the graphics
-  card when it can; BananaV's own code for PNG, JPEG, TIFF, OpenEXR, DPX,
+  card when it can; AppleV's own code for PNG, JPEG, TIFF, OpenEXR, DPX,
   Photoshop documents, WAV, Wave64, AIFF, FLAC, ProRes and QuickTime's
   Animation and uncompressed video; phone videos shot upright come in
   standing.
@@ -109,7 +109,7 @@ package has a README with the details and the licenses of what it includes.
   volumes, Pan/Crop, keyframes and busses), EDL, Final Cut Pro 7 XML and FCPXML,
   and OpenTimelineIO (`.otio`, `.otioz`, `.otiod`).
 - **Discs and capture** — DVD-Video authoring and burning, Video CDs and audio
-  CDs, with BananaV's own MPEG-2 and MPEG-1 encoders; screen capture of
+  CDs, with AppleV's own MPEG-2 and MPEG-1 encoders; screen capture of
   displays, windows, cameras and the computer's sound.
 - **Command line and AI agents** — a command line (`bananav-cli` on
   Windows) to read projects, render them, save frames and run any editing
@@ -127,8 +127,8 @@ files (on Ubuntu: `libasound2-dev pkg-config libclang-dev libavcodec-dev
 libavformat-dev libavutil-dev libswscale-dev libswresample-dev`).
 
 ```bash
-git clone https://github.com/acasoq-web/BananaV.git
-cd BananaV
+git clone https://github.com/acasoq-web/AppleV.git
+cd AppleV
 cargo run --release -p bananav
 ```
 
@@ -140,7 +140,7 @@ the checks every change passes (`cargo xtask ci`).
 | Folder | What is there |
 |---|---|
 | `apps/bananav` | The application |
-| `apps/ofx-bundle` | BananaV's effects as `BananaV.ofx`, for other OpenFX hosts |
+| `apps/ofx-bundle` | AppleV's effects as `AppleV.ofx`, for other OpenFX hosts |
 | `crates/core` | Time in ticks (254,016,000,000 per second), rates, frames |
 | `crates/timeline` | The project model, editing, undo, interchange |
 | `crates/media` | Media sources: files and generators |
@@ -148,8 +148,8 @@ the checks every change passes (`cargo xtask ci`).
 | `crates/mixer` | Audio mixing, envelopes, meters |
 | `crates/engine` | Playback, preview, rendering |
 | `crates/ui-egui` | The interface, and its translations in `src/i18n` |
-| `crates/effects` | BananaV's own video effects, as OpenFX plug-ins |
-| `crates/…` | File formats, codecs, color management and plug-in hosts written for BananaV |
+| `crates/effects` | AppleV's own video effects, as OpenFX plug-ins |
+| `crates/…` | File formats, codecs, color management and plug-in hosts written for AppleV |
 | `xtask` | The checks: formatting, layer rules, lints, tests, WebAssembly build |
 
 Each crate belongs to a layer and depends only on lower layers;
@@ -166,16 +166,16 @@ Contributions are welcome: bug reports, ideas, translations, tests and code.
 3. Be kind: everyone follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 Found a bug or have an idea? Open an
-[issue](https://github.com/acasoq-web/BananaV/issues/new/choose). Found a
+[issue](https://github.com/acasoq-web/AppleV/issues/new/choose). Found a
 security problem? Report it privately, as [SECURITY.md](SECURITY.md) says.
 
 ## Support the project
 
-BananaV is free, and it stays free. If it is useful to you, you can help it
+AppleV is free, and it stays free. If it is useful to you, you can help it
 grow:
 
 <p align="center">
-  <a href="https://ko-fi.com/bananav"><img alt="Support BananaV on Ko-fi" src="https://img.shields.io/badge/Support-Ko--fi-FDD825?style=for-the-badge&labelColor=27282D"></a>
+  <a href="https://ko-fi.com/bananav"><img alt="Support AppleV on Ko-fi" src="https://img.shields.io/badge/Support-Ko--fi-FDD825?style=for-the-badge&labelColor=27282D"></a>
   <a href="https://pixgg.com/Acaso"><img alt="Donate with PIX (Brazil)" src="https://img.shields.io/badge/Donate-PIX%20%28Brazil%29-FDD825?style=for-the-badge&labelColor=27282D"></a>
   <a href="https://discord.gg/vtC7Yasz98"><img alt="Join the Discord server" src="https://img.shields.io/badge/Discord-join%20the%20community-5865F2?style=for-the-badge&labelColor=27282D"></a>
   <a href="https://bananav-editor.github.io/"><img alt="Visit the website" src="https://img.shields.io/badge/Website-bananav-FDD825?style=for-the-badge&labelColor=27282D"></a>
@@ -191,13 +191,13 @@ grow:
 
 ## License
 
-BananaV is free software: you can redistribute it and/or modify it under the
+AppleV is free software: you can redistribute it and/or modify it under the
 terms of the **GNU General Public License as published by the Free Software
 Foundation, either version 3 of the License, or (at your option) any later
 version** ([LICENSE](LICENSE), SPDX `GPL-3.0-or-later`). It comes with
 ABSOLUTELY NO WARRANTY.
 
-- Third-party code, fonts and data in BananaV keep their own licenses, all
+- Third-party code, fonts and data in AppleV keep their own licenses, all
   compatible with the GPL: see [ATTRIBUTION.md](ATTRIBUTION.md).
-- The name "BananaV" and its logo identify the official project: see
+- The name "AppleV" and its logo identify the official project: see
   [TRADEMARKS.md](TRADEMARKS.md).
