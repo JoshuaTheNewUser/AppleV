@@ -815,7 +815,9 @@ mod imp {
         #[cfg(not(feature = "windows7"))]
         use windows::Win32::UI::HiDpi::{GetDpiForMonitor, MDT_EFFECTIVE_DPI};
         #[cfg(feature = "windows7")]
-        use windows::Win32::Graphics::Gdi::{GetDC, GetDeviceCaps, ReleaseDC, LOGPIXELSX};
+        use windows::Win32::Graphics::Gdi::{
+            GetDC, GetDeviceCaps, ReleaseDC, LOGPIXELSX,
+        };
         let mut handles: Vec<HMONITOR> = Vec::new();
         // SAFETY: `monitor` only pushes into `handles` through the pointer,
         // and `handles` outlives the call.
@@ -879,7 +881,11 @@ mod imp {
                     } else {
                         let dpi = GetDeviceCaps(dc, LOGPIXELSX);
                         let _ = ReleaseDC(None, dc);
-                        if dpi > 0 { dpi as f32 / 96.0 } else { 1.0 }
+                        if dpi > 0 {
+                            dpi as f32 / 96.0
+                        } else {
+                            1.0
+                        }
                     }
                 };
                 let r = info.monitorInfo.rcMonitor;
