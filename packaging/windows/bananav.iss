@@ -46,8 +46,8 @@ ArchitecturesInstallIn64BitMode=arm64
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 #endif
-SetupIconFile=..\icons\applev.ico
-UninstallDisplayIcon={app}\applev.ico
+SetupIconFile=..\icons\bananav.ico
+UninstallDisplayIcon={app}\bananav.ico
 UninstallDisplayName=AppleV
 WizardStyle=modern
 WizardImageFile=wizard-large.bmp
@@ -72,16 +72,16 @@ Name: "projects"; Description: "{cm:OpenProjects}"; GroupDescription: "{cm:Addit
 
 [Files]
 Source: "{#Files}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
-Source: "..\icons\applev.ico"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\icons\bananav.ico"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\AppleV"; Filename: "{app}\AppleV.exe"; IconFilename: "{app}\applev.ico"
-Name: "{autodesktop}\AppleV"; Filename: "{app}\AppleV.exe"; IconFilename: "{app}\applev.ico"; Tasks: desktopicon
+Name: "{autoprograms}\AppleV"; Filename: "{app}\AppleV.exe"; IconFilename: "{app}\bananav.ico"
+Name: "{autodesktop}\AppleV"; Filename: "{app}\AppleV.exe"; IconFilename: "{app}\bananav.ico"; Tasks: desktopicon
 
 [Registry]
 Root: HKA; Subkey: "Software\Classes\.bvproj"; ValueType: string; ValueName: ""; ValueData: "AppleV.Project"; Flags: uninsdeletevalue; Tasks: projects
 Root: HKA; Subkey: "Software\Classes\AppleV.Project"; ValueType: string; ValueName: ""; ValueData: "AppleV Project"; Flags: uninsdeletekey; Tasks: projects
-Root: HKA; Subkey: "Software\Classes\AppleV.Project\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\applev.ico"; Tasks: projects
+Root: HKA; Subkey: "Software\Classes\AppleV.Project\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\bananav.ico"; Tasks: projects
 Root: HKA; Subkey: "Software\Classes\AppleV.Project\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\AppleV.exe"" ""%1"""; Tasks: projects
 
 [Run]
