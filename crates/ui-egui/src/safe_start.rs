@@ -7,7 +7,8 @@
 //! draws through the next graphics interface — on Windows Vulkan, then
 //! OpenGL with the processor compositing video; on Linux OpenGL — and the
 //! one that works is kept. On Windows a crash while starting starts BananaV
-//! again at once, on the next interface. `Crash.log` in the logs folder says
+//! again at once, on the next interface. The Windows 7 build starts on
+//! Vulkan (without trying DirectX 12), then falls back to OpenGL. `Crash.log` in the logs folder says
 //! what ended each start (panics, crashes, a window that could not open).
 //! `WGPU_BACKEND` set by hand still picks the interface; deleting
 //! `Start.json` goes back to the system's own.
@@ -23,8 +24,8 @@ use serde::{Deserialize, Serialize};
 /// draws through.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub(crate) enum Graphics {
-    /// The system's own: DirectX 12 on Windows, Metal on macOS, Vulkan on
-    /// Linux.
+    /// The system's own: DirectX 12 on Windows (Vulkan in the Windows 7
+    /// build), Metal on macOS, Vulkan on Linux.
     #[default]
     Preferred,
     /// Vulkan, for the interface and for video alike.
@@ -313,7 +314,15 @@ mod tests {
 
     #[test]
     fn each_failed_interface_has_a_next_until_the_last() {
-        if cfg!(windows) {
+        if cfg!(all(windows, feature = "windows7")) {
+            assert_eq!(Graphics::Preferred.next(), Some(Graphics::OpenGl));
+            assert_eq!(
+                Graphics::Preferred.window_backends(),
+                Some(eframe::wgpu::Backends::VULKAN)
+            );
+            assert_eq!(Graphics::Preferred.video(), bv_engine::GpuInterfaces::Vulkan);
+            assert_eq!(Graphics::Preferred.name(), "Vulkan");
+        } else if cfg!(windows) {
             assert_eq!(Graphics::Preferred.next(), Some(Graphics::Vulkan));
             assert_eq!(Graphics::Vulkan.next(), Some(Graphics::OpenGl));
         }
