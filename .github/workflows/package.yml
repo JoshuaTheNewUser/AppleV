@@ -136,6 +136,40 @@ jobs:
           path: dist-setup/${{ env.NAME }}-setup.exe
           retention-days: 30
 
+
+  windows-7-x64:
+    name: Windows 7 x64 compatibility build
+    if: inputs.platforms == 'all' || inputs.platforms == 'windows'
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - name: Nightly Rust with the Windows 7 standard library source
+        uses: dtolnay/rust-toolchain@nightly
+        with:
+          components: rust-src
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: package-windows7
+      - name: Build BananaV for Windows 7 SP1 x64
+        env:
+          RUSTFLAGS: -C target-feature=+crt-static
+          CARGO_BUILD_JOBS: "2"
+        run: cargo +nightly -Z build-std=std,panic_unwind build --release -p bananav --target x86_64-win7-windows-msvc --features windows7
+      - name: Keep the Windows 7 executable
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist-windows7 | Out-Null
+          Copy-Item target/x86_64-win7-windows-msvc/release/bananav.exe dist-windows7/BananaV.exe
+          Copy-Item packaging/windows/README.txt dist-windows7/
+          Copy-Item LICENSE dist-windows7/LICENSE.txt
+          "Windows 7 SP1 x64 experimental build. Hardware acceleration depends on compatible Vulkan drivers; OpenGL and CPU paths are fallbacks." | Set-Content dist-windows7/WINDOWS-7-README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BananaV-windows7-x64
+          path: dist-windows7
+          retention-days: 30
+
   linux:
     name: Linux ${{ matrix.arch }}
     if: inputs.platforms == 'all' || inputs.platforms == 'linux'
