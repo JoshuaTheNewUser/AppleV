@@ -3,6 +3,7 @@
 ; Start menu, one on the desktop if wanted, and BananaV's project files opening
 ; in it. Uninstalling leaves the user's settings and projects where they are.
 ;
+; Windows 7 SP1 is version 6.1.7601; keep the installer floor at 6.1.
 ; Built by .github/workflows/package.yml:
 ;   ISCC /DAppVersion=0.2.0 /DArch=x64 /DFiles=<folder of the zip's files>
 ;        /O<output folder> /F<file name> packaging\windows\bananav.iss
@@ -33,7 +34,7 @@ DefaultGroupName=BananaV
 DisableProgramGroupPage=yes
 DisableDirPage=auto
 PrivilegesRequired=lowest
-MinVersion=10.0
+MinVersion=6.1
 #if Arch == "arm64"
 ArchitecturesAllowed=arm64
 ArchitecturesInstallIn64BitMode=arm64
