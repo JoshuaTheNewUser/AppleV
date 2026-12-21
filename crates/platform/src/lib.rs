@@ -879,7 +879,7 @@ mod imp {
                     if dc.is_invalid() {
                         1.0
                     } else {
-                        let dpi = GetDeviceCaps(dc, LOGPIXELSX);
+                        let dpi = GetDeviceCaps(Some(dc), LOGPIXELSX);
                         let _ = ReleaseDC(None, dc);
                         if dpi > 0 {
                             dpi as f32 / 96.0
