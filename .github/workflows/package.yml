@@ -1,8 +1,8 @@
-# BananaV's packages, made by hand (Actions › Packages › Run workflow, or
+# AppleV's packages, made by hand (Actions › Packages › Run workflow, or
 # `gh workflow run package.yml --ref <branch>`), kept as the run's
 # artifacts — nothing is published:
 #
-# - Windows x64 and ARM64: BananaV.exe (the C runtime inside; on x64 its
+# - Windows x64 and ARM64: AppleV.exe (the C runtime inside; on x64 its
 #   32-bit bridge for 32-bit VST plug-ins beside it), a README,
 #   the license texts and the third-party notices
 #   (tools/third_party_notices.py), in a zip and in an installer
@@ -13,7 +13,7 @@
 #   system libraries' notices, and (from the x64 job) a tarball of the
 #   LGPL libraries' sources, FFmpeg's and LAME's;
 # - macOS: one app for Apple's chips and Intel Macs (macOS 11 and later),
-#   BananaV.app in a disk image (BananaV-...-macos-universal.dmg) with the
+#   AppleV.app in a disk image (AppleV-...-macos-universal.dmg) with the
 #   licenses and notices: each processor's build made natively on its own
 #   Mac (Apple's chips: macos-15; Intel: macos-15-intel) with FFmpeg's
 #   libraries built here under the LGPL (packaging/macos/build_ffmpeg.sh),
@@ -62,7 +62,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           key: package
-      - name: BananaV
+      - name: AppleV
         env:
           # No Visual C++ runtime to install.
           RUSTFLAGS: -C target-feature=+crt-static
@@ -77,9 +77,9 @@ jobs:
         shell: bash
         run: |
           version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
-          name="BananaV-$version-${GITHUB_SHA::7}-windows-${{ matrix.arch }}"
+          name="AppleV-$version-${GITHUB_SHA::7}-windows-${{ matrix.arch }}"
           mkdir -p "dist/$name"
-          cp target/release/bananav.exe "dist/$name/BananaV.exe"
+          cp target/release/bananav.exe "dist/$name/AppleV.exe"
           cp target/release/bananav-cli.exe "dist/$name/bananav-cli.exe"
           if [ -f target/i686-pc-windows-msvc/release/bananav-bridge32.exe ]; then
             cp target/i686-pc-windows-msvc/release/bananav-bridge32.exe "dist/$name/bananav-bridge32.exe"
@@ -106,25 +106,25 @@ jobs:
           & $iscc /Qp "/DAppVersion=$version" "/DArch=${{ matrix.arch }}" "/DFiles=$PWD\dist\$env:NAME" "/O$PWD\dist-setup" "/F$env:NAME-setup" packaging\windows\bananav.iss
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: The installer, tried out
-        # Installs without a question, starts BananaV for a while, opens
+        # Installs without a question, starts AppleV for a while, opens
         # nothing else, and takes it all away again.
         shell: pwsh
         run: |
           $setup = Start-Process -Wait -PassThru "dist-setup\$env:NAME-setup.exe" -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/TASKS=desktopicon,projects'
           if ($setup.ExitCode) { throw "the installer stopped with $($setup.ExitCode)" }
-          $app = "$env:LOCALAPPDATA\Programs\BananaV"
-          foreach ($file in "$app\BananaV.exe", "$app\bananav.ico", "$app\LICENSE.txt", "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\BananaV.lnk", "$env:USERPROFILE\Desktop\BananaV.lnk") {
+          $app = "$env:LOCALAPPDATA\Programs\AppleV"
+          foreach ($file in "$app\AppleV.exe", "$app\bananav.ico", "$app\LICENSE.txt", "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\AppleV.lnk", "$env:USERPROFILE\Desktop\AppleV.lnk") {
             if (-not (Test-Path $file)) { throw "no $file" }
           }
-          $command = (Get-ItemProperty 'HKCU:\Software\Classes\BananaV.Project\shell\open\command').'(default)'
-          if ($command -notlike '*BananaV.exe*') { throw "project files open with $command" }
-          $running = Start-Process -PassThru "$app\BananaV.exe"
+          $command = (Get-ItemProperty 'HKCU:\Software\Classes\AppleV.Project\shell\open\command').'(default)'
+          if ($command -notlike '*AppleV.exe*') { throw "project files open with $command" }
+          $running = Start-Process -PassThru "$app\AppleV.exe"
           Start-Sleep 20
-          if ($running.HasExited) { Write-Warning "BananaV stopped with exit code $($running.ExitCode)" } else { $running | Stop-Process -Force; "BananaV was still running after 20 s" }
+          if ($running.HasExited) { Write-Warning "AppleV stopped with exit code $($running.ExitCode)" } else { $running | Stop-Process -Force; "AppleV was still running after 20 s" }
           Start-Process -Wait "$app\unins000.exe" -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART'
-          foreach ($i in 1..30) { if (-not (Test-Path "$app\BananaV.exe")) { break }; Start-Sleep 1 }
-          if (Test-Path "$app\BananaV.exe") { throw "the uninstaller left BananaV.exe" }
-          if (Test-Path 'HKCU:\Software\Classes\BananaV.Project') { throw "the uninstaller left the project files' association" }
+          foreach ($i in 1..30) { if (-not (Test-Path "$app\AppleV.exe")) { break }; Start-Sleep 1 }
+          if (Test-Path "$app\AppleV.exe") { throw "the uninstaller left AppleV.exe" }
+          if (Test-Path 'HKCU:\Software\Classes\AppleV.Project') { throw "the uninstaller left the project files' association" }
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ env.NAME }}
@@ -151,7 +151,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           key: package-windows7
-      - name: Build BananaV for Windows 7 SP1 x64
+      - name: Build AppleV for Windows 7 SP1 x64
         env:
           RUSTFLAGS: -C target-feature=+crt-static
           CARGO_BUILD_JOBS: "2"
@@ -160,7 +160,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force dist-windows7 | Out-Null
-          Copy-Item target/x86_64-win7-windows-msvc/release/bananav.exe dist-windows7/BananaV.exe
+          Copy-Item target/x86_64-win7-windows-msvc/release/bananav.exe dist-windows7/AppleV.exe
           Copy-Item packaging/windows/README.txt dist-windows7/
           Copy-Item LICENSE dist-windows7/LICENSE.txt
           "Windows 7 SP1 x64 experimental build. Hardware acceleration depends on compatible Vulkan drivers; OpenGL and CPU paths are fallbacks." | Set-Content dist-windows7/WINDOWS-7-README.txt
@@ -172,16 +172,16 @@ jobs:
           if (-not (Test-Path $iscc)) { choco install innosetup --no-progress -y }
           if (-not (Test-Path $iscc)) { throw "Inno Setup compiler was not found" }
           New-Item -ItemType Directory -Force dist-windows7-setup | Out-Null
-          & $iscc /Qp "/DWindows7=1" "/DAppVersion=$version" "/DArch=x64" "/DFiles=$PWD\dist-windows7" "/O$PWD\dist-windows7-setup" "/FBananaV-windows7-x64-setup" packaging\windows\bananav.iss
+          & $iscc /Qp "/DWindows7=1" "/DAppVersion=$version" "/DArch=x64" "/DFiles=$PWD\dist-windows7" "/O$PWD\dist-windows7-setup" "/FAppleV-windows7-x64-setup" packaging\windows\bananav.iss
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@v4
         with:
-          name: BananaV-windows7-x64-installer
-          path: dist-windows7-setup/BananaV-windows7-x64-setup.exe
+          name: AppleV-windows7-x64-installer
+          path: dist-windows7-setup/AppleV-windows7-x64-setup.exe
           retention-days: 30
       - uses: actions/upload-artifact@v4
         with:
-          name: BananaV-windows7-x64
+          name: AppleV-windows7-x64
           path: dist-windows7
           retention-days: 30
 
@@ -226,14 +226,14 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           key: package
-      - name: BananaV
+      - name: AppleV
         run: |
           export PKG_CONFIG_PATH="$PWD/ffmpeg-lgpl/lib/pkgconfig"
           cargo build --release -p bananav
       - name: AppImage
         run: |
           version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
-          name="BananaV-$version-${GITHUB_SHA::7}-linux-${{ matrix.arch }}"
+          name="AppleV-$version-${GITHUB_SHA::7}-linux-${{ matrix.arch }}"
           wget -q "https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-${{ matrix.tool }}.AppImage"
           chmod +x linuxdeploy-*.AppImage
           export LD_LIBRARY_PATH="$PWD/ffmpeg-lgpl/lib"
@@ -245,7 +245,7 @@ jobs:
             -l "$lib/libxkbcommon.so.0" -l "$lib/libxkbcommon-x11.so.0" \
             -d packaging/linux/bananav.desktop -i packaging/icons/bananav.png --output appimage
           mkdir -p "dist/$name"
-          mv BananaV*.AppImage "dist/$name/$name.AppImage"
+          mv AppleV*.AppImage "dist/$name/$name.AppImage"
           cp packaging/linux/README.txt "dist/$name/"
           cp LICENSE "dist/$name/LICENSE.txt"
           cp ffmpeg-lgpl/share/licenses/ffmpeg/COPYING.LGPLv2.1 "dist/$name/FFmpeg-LGPL-2.1.txt"
@@ -259,7 +259,7 @@ jobs:
           # The system libraries the AppImage carries: each one's Debian
           # copyright file (their licenses and notices).
           notices="dist/$name/SYSTEM-LIBRARIES-NOTICES.txt"
-          printf 'BananaV - the system libraries inside the AppImage\n\nEach library, the Ubuntu 22.04 package it comes from and that package'"'"'s\ncopyright file (its licenses). FFmpeg'"'"'s libraries are BananaV'"'"'s own build\n(FFmpeg-LGPL-2.1.txt, FFmpeg-license.md).\n\n' > "$notices"
+          printf 'AppleV - the system libraries inside the AppImage\n\nEach library, the Ubuntu 22.04 package it comes from and that package'"'"'s\ncopyright file (its licenses). FFmpeg'"'"'s libraries are AppleV'"'"'s own build\n(FFmpeg-LGPL-2.1.txt, FFmpeg-license.md).\n\n' > "$notices"
           for f in AppDir/usr/lib/*.so*; do
             lib=$(basename "$f")
             pkg=$(dpkg -S "$lib" 2>/dev/null | head -1 | cut -d: -f1) || true
@@ -279,7 +279,7 @@ jobs:
         # Ubuntu's source package of the LAME the AppImage carries.
         run: |
           version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
-          src="BananaV-$version-${GITHUB_SHA::7}-LGPL-sources"
+          src="AppleV-$version-${GITHUB_SHA::7}-LGPL-sources"
           ffmpeg=$(sed -n 's/^ffmpeg_version=${FFMPEG_VERSION:-\(.*\)}$/\1/p' packaging/linux/build_ffmpeg.sh)
           mkdir -p "$src/lame"
           curl -fsSL -o "$src/FFmpeg-n$ffmpeg.tar.gz" "https://github.com/FFmpeg/FFmpeg/archive/refs/tags/n$ffmpeg.tar.gz"
@@ -287,7 +287,7 @@ jobs:
           sudo sed -i 's/^# deb-src/deb-src/' /etc/apt/sources.list
           sudo apt-get update -qq
           (cd "$src/lame" && apt-get source --download-only lame)
-          printf 'The sources of the LGPL libraries in BananaV %s'"'"'s Linux packages:\n- FFmpeg n%s (FFmpeg-n%s.tar.gz), built by build_ffmpeg.sh;\n- LAME, Ubuntu 22.04'"'"'s source package (lame/).\n' "$version" "$ffmpeg" "$ffmpeg" > "$src/README.txt"
+          printf 'The sources of the LGPL libraries in AppleV %s'"'"'s Linux packages:\n- FFmpeg n%s (FFmpeg-n%s.tar.gz), built by build_ffmpeg.sh;\n- LAME, Ubuntu 22.04'"'"'s source package (lame/).\n' "$version" "$ffmpeg" "$ffmpeg" > "$src/README.txt"
           mkdir -p dist-src
           tar -czf "dist-src/$src.tar.gz" "$src"
           echo "SRC=$src" >> "$GITHUB_ENV"
@@ -307,9 +307,9 @@ jobs:
           timeout 20 xvfb-run -a "dist/$NAME/$NAME.AppImage" --appimage-extract-and-run
           code=$?
           if [ "$code" = 124 ]; then
-            echo "BananaV was still running after 20 s"
+            echo "AppleV was still running after 20 s"
           else
-            echo "::warning::BananaV stopped with exit code $code on the virtual screen"
+            echo "::warning::AppleV stopped with exit code $code on the virtual screen"
             exit 1
           fi
       - uses: actions/upload-artifact@v4
@@ -349,10 +349,10 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           key: package-macos
-      - name: BananaV
+      - name: AppleV
         env:
           # Room in the program's header for its libraries' names inside
-          # the app, and where they are (BananaV.app/Contents/Frameworks).
+          # the app, and where they are (AppleV.app/Contents/Frameworks).
           RUSTFLAGS: -C link-arg=-Wl,-headerpad_max_install_names -C link-arg=-Wl,-rpath,@executable_path/../Frameworks
           # Two at a time: the interface's crate is big for the runner's
           # memory.
@@ -411,7 +411,7 @@ jobs:
         run: |
           for a in arm64 x86_64; do tar -xzf "builds/bananav-macos-$a.tar.gz" -C builds; done
           version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
-          name="BananaV-$version-${GITHUB_SHA::7}-macos-universal"
+          name="AppleV-$version-${GITHUB_SHA::7}-macos-universal"
           docs="$RUNNER_TEMP/docs"
           lic=builds/arm64/ffmpeg-lgpl/share/licenses
           mkdir -p "$docs"
@@ -438,20 +438,20 @@ jobs:
         # while without a crash; its screen is kept as a picture.
         run: |
           mount=$(hdiutil attach "dist/$NAME.dmg" -nobrowse -readonly | tail -1 | cut -f3-)
-          cp -R "$mount/BananaV.app" "$RUNNER_TEMP/"
+          cp -R "$mount/AppleV.app" "$RUNNER_TEMP/"
           hdiutil detach "$mount"
-          "$RUNNER_TEMP/BananaV.app/Contents/MacOS/BananaV" > bananav-start.log 2>&1 &
+          "$RUNNER_TEMP/AppleV.app/Contents/MacOS/AppleV" > bananav-start.log 2>&1 &
           pid=$!
           sleep 30
           screencapture -x bananav-macos-start.png || echo "::warning::no picture of the screen"
           if kill -0 "$pid" 2>/dev/null; then
-            echo "BananaV was still running after 30 s"
+            echo "AppleV was still running after 30 s"
             kill "$pid"
           else
             code=0
             wait "$pid" || code=$?
             cat bananav-start.log
-            echo "::error::BananaV stopped (exit code $code)"
+            echo "::error::AppleV stopped (exit code $code)"
             exit 1
           fi
           cat bananav-start.log
@@ -461,7 +461,7 @@ jobs:
         # script.
         run: |
           version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
-          src="BananaV-$version-${GITHUB_SHA::7}-macOS-LGPL-sources"
+          src="AppleV-$version-${GITHUB_SHA::7}-macOS-LGPL-sources"
           ffmpeg=$(sed -n 's/^ffmpeg_version=${FFMPEG_VERSION:-\(.*\)}$/\1/p' packaging/macos/build_ffmpeg.sh)
           lame=$(sed -n 's/^lame_version=${LAME_VERSION:-\(.*\)}$/\1/p' packaging/macos/build_ffmpeg.sh)
           mkdir -p "$src"
@@ -469,7 +469,7 @@ jobs:
           curl -fsSL --retry 5 -o "$src/lame-$lame.tar.gz" "https://downloads.sourceforge.net/project/lame/lame/$lame/lame-$lame.tar.gz"
           cp packaging/macos/build_ffmpeg.sh "$src/"
           {
-            echo "The sources of the LGPL libraries in BananaV $version's macOS package:"
+            echo "The sources of the LGPL libraries in AppleV $version's macOS package:"
             echo "- FFmpeg n$ffmpeg (FFmpeg-n$ffmpeg.tar.gz), built by build_ffmpeg.sh;"
             echo "- LAME $lame (lame-$lame.tar.gz), built by the same script."
           } > "$src/README.txt"
