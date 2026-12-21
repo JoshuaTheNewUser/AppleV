@@ -514,12 +514,35 @@ mod imp {
     /// that starts COM and gives it back ends nothing.
     #[allow(unsafe_code)]
     pub fn keep_com() {
-        use windows::Win32::System::Com::CoIncrementMTAUsage;
         static KEPT: std::sync::Once = std::sync::Once::new();
         KEPT.call_once(|| {
-            // SAFETY: no arguments; what it returns would only give the
-            // count back, which never happens.
-            let _ = unsafe { CoIncrementMTAUsage() };
+            #[cfg(not(feature = "windows7"))]
+            {
+                use windows::Win32::System::Com::CoIncrementMTAUsage;
+                // SAFETY: no arguments; the returned cookie intentionally
+                // remains alive for the lifetime of this process.
+                let _ = unsafe { CoIncrementMTAUsage() };
+            }
+            #[cfg(feature = "windows7")]
+            {
+                // CoIncrementMTAUsage is only available from Windows 8.
+                // On Windows 7, keep one MTA-initialized thread alive instead:
+                // COM keeps the process MTA available while this thread stays
+                // initialized. The detached thread is intentionally permanent.
+                std::thread::Builder::new()
+                    .name("BananaV COM MTA".into())
+                    .spawn(|| {
+                        use windows::Win32::System::Com::{
+                            CoInitializeEx, COINIT_MULTITHREADED,
+                        };
+                        // SAFETY: this new thread has not initialized COM yet.
+                        let _ = unsafe { CoInitializeEx(None, COINIT_MULTITHREADED) };
+                        loop {
+                            std::thread::park();
+                        }
+                    })
+                    .ok();
+            }
         });
     }
 
