@@ -1,6 +1,6 @@
-; BananaV's Windows installer (Inno Setup 6). For one user, no administrator
-; needed: it goes to %LOCALAPPDATA%\Programs\BananaV, with a shortcut in the
-; Start menu, one on the desktop if wanted, and BananaV's project files opening
+; AppleV's Windows installer (Inno Setup 6). For one user, no administrator
+; needed: it goes to %LOCALAPPDATA%\Programs\AppleV, with a shortcut in the
+; Start menu, one on the desktop if wanted, and AppleV's project files opening
 ; in it. Uninstalling leaves the user's settings and projects where they are.
 ;
 ; The normal build requires Windows 10; the opt-in Windows 7 build defines Windows7.
@@ -21,16 +21,16 @@
 [Setup]
 ; The installation's identity: updates find it by this, so it never changes.
 AppId={{6DEA8E75-09B5-4CBD-8BDF-E7AA3C85FFD5}
-AppName=BananaV
+AppName=AppleV
 AppVersion={#AppVersion}
-AppVerName=BananaV {#AppVersion}
-AppPublisher=BananaV
+AppVerName=AppleV {#AppVersion}
+AppPublisher=AppleV
 AppPublisherURL=https://bananav-editor.github.io/
 AppSupportURL=https://discord.gg/vtC7Yasz98
-AppUpdatesURL=https://github.com/acasoq-web/BananaV/releases
+AppUpdatesURL=https://github.com/acasoq-web/AppleV/releases
 VersionInfoVersion={#AppVersion}
-DefaultDirName={autopf}\BananaV
-DefaultGroupName=BananaV
+DefaultDirName={autopf}\AppleV
+DefaultGroupName=AppleV
 DisableProgramGroupPage=yes
 DisableDirPage=auto
 PrivilegesRequired=lowest
@@ -46,9 +46,9 @@ ArchitecturesInstallIn64BitMode=arm64
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 #endif
-SetupIconFile=..\icons\bananav.ico
-UninstallDisplayIcon={app}\bananav.ico
-UninstallDisplayName=BananaV
+SetupIconFile=..\icons\applev.ico
+UninstallDisplayIcon={app}\applev.ico
+UninstallDisplayName=AppleV
 WizardStyle=modern
 WizardImageFile=wizard-large.bmp
 WizardSmallImageFile=wizard-small.bmp
@@ -63,8 +63,8 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "brazilianportuguese"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
 
 [CustomMessages]
-english.OpenProjects=Open BananaV projects (.bvproj) with BananaV
-brazilianportuguese.OpenProjects=Abrir projetos do BananaV (.bvproj) com o BananaV
+english.OpenProjects=Open AppleV projects (.bvproj) with AppleV
+brazilianportuguese.OpenProjects=Abrir projetos do AppleV (.bvproj) com o AppleV
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
@@ -72,17 +72,17 @@ Name: "projects"; Description: "{cm:OpenProjects}"; GroupDescription: "{cm:Addit
 
 [Files]
 Source: "{#Files}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
-Source: "..\icons\bananav.ico"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\icons\applev.ico"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\BananaV"; Filename: "{app}\BananaV.exe"; IconFilename: "{app}\bananav.ico"
-Name: "{autodesktop}\BananaV"; Filename: "{app}\BananaV.exe"; IconFilename: "{app}\bananav.ico"; Tasks: desktopicon
+Name: "{autoprograms}\AppleV"; Filename: "{app}\AppleV.exe"; IconFilename: "{app}\applev.ico"
+Name: "{autodesktop}\AppleV"; Filename: "{app}\AppleV.exe"; IconFilename: "{app}\applev.ico"; Tasks: desktopicon
 
 [Registry]
-Root: HKA; Subkey: "Software\Classes\.bvproj"; ValueType: string; ValueName: ""; ValueData: "BananaV.Project"; Flags: uninsdeletevalue; Tasks: projects
-Root: HKA; Subkey: "Software\Classes\BananaV.Project"; ValueType: string; ValueName: ""; ValueData: "BananaV Project"; Flags: uninsdeletekey; Tasks: projects
-Root: HKA; Subkey: "Software\Classes\BananaV.Project\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\bananav.ico"; Tasks: projects
-Root: HKA; Subkey: "Software\Classes\BananaV.Project\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\BananaV.exe"" ""%1"""; Tasks: projects
+Root: HKA; Subkey: "Software\Classes\.bvproj"; ValueType: string; ValueName: ""; ValueData: "AppleV.Project"; Flags: uninsdeletevalue; Tasks: projects
+Root: HKA; Subkey: "Software\Classes\AppleV.Project"; ValueType: string; ValueName: ""; ValueData: "AppleV Project"; Flags: uninsdeletekey; Tasks: projects
+Root: HKA; Subkey: "Software\Classes\AppleV.Project\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\applev.ico"; Tasks: projects
+Root: HKA; Subkey: "Software\Classes\AppleV.Project\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\AppleV.exe"" ""%1"""; Tasks: projects
 
 [Run]
-Filename: "{app}\BananaV.exe"; Description: "{cm:LaunchProgram,BananaV}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\AppleV.exe"; Description: "{cm:LaunchProgram,AppleV}"; Flags: nowait postinstall skipifsilent
