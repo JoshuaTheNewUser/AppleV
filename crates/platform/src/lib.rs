@@ -812,7 +812,10 @@ mod imp {
             DEVMODEW, ENUM_CURRENT_SETTINGS, EnumDisplayMonitors, EnumDisplaySettingsW,
             GetMonitorInfoW, HMONITOR, MONITORINFO, MONITORINFOEXW,
         };
+        #[cfg(not(feature = "windows7"))]
         use windows::Win32::UI::HiDpi::{GetDpiForMonitor, MDT_EFFECTIVE_DPI};
+        #[cfg(feature = "windows7")]
+        use windows::Win32::Graphics::Gdi::{GetDC, GetDeviceCaps, ReleaseDC, LOGPIXELSX};
         let mut handles: Vec<HMONITOR> = Vec::new();
         // SAFETY: `monitor` only pushes into `handles` through the pointer,
         // and `handles` outlives the call.
@@ -858,13 +861,27 @@ mod imp {
                 } else {
                     0
                 };
-                let (mut dx, mut dy) = (96u32, 96u32);
-                // SAFETY: plain query; `dx` and `dy` are writable.
-                let scale =
+                #[cfg(not(feature = "windows7"))]
+                let scale = {
+                    let (mut dx, mut dy) = (96u32, 96u32);
+                    // SAFETY: plain query; `dx` and `dy` are writable.
                     match unsafe { GetDpiForMonitor(hm, MDT_EFFECTIVE_DPI, &mut dx, &mut dy) } {
                         Ok(()) => dx as f32 / 96.0,
                         Err(_) => 1.0,
-                    };
+                    }
+                };
+                // Windows 7 uses system-wide DPI; GDI is available there.
+                #[cfg(feature = "windows7")]
+                let scale = unsafe {
+                    let dc = GetDC(None);
+                    if dc.is_invalid() {
+                        1.0
+                    } else {
+                        let dpi = GetDeviceCaps(dc, LOGPIXELSX);
+                        let _ = ReleaseDC(None, dc);
+                        if dpi > 0 { dpi as f32 / 96.0 } else { 1.0 }
+                    }
+                };
                 let r = info.monitorInfo.rcMonitor;
                 Some(super::Display {
                     name,
