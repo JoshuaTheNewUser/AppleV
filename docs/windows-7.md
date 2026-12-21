@@ -14,6 +14,10 @@ The `windows7` feature:
   the CPU);
 - obtains system DPI through GDI instead of importing
   `GetDpiForMonitor` from Shcore, which is not available on Windows 7.
+- avoids the Windows 8-only `CoIncrementMTAUsage` import. The Windows 7
+  build keeps COM's multithreaded apartment alive with a dedicated,
+  initialized background thread instead, preserving the process-wide COM
+  lifetime needed by shell and media components.
 - avoids CPAL 0.18's Windows 8+ asynchronous default-endpoint activation;
   audio opens a concrete enumerated WASAPI endpoint instead, using the
   Windows 7-compatible `IMMDevice::Activate` path. When no device is chosen,
