@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes BananaV.app and its disk image for macOS (run on a Mac).
+"""Makes AppleV.app and its disk image for macOS (run on a Mac).
 
     python3 packaging/macos/make_app.py --version 0.4.0 \
         --arch arm64 <bananav built for arm64> <its FFmpeg prefix> \
@@ -18,7 +18,7 @@
   holding it), the hardened runtime and packaging/macos/BananaV.entitlements
   — then, with APPLE_ID, APPLE_TEAM_ID and APPLE_APP_PASSWORD, notarized by
   Apple and stapled —; else ad hoc (Apple's chips run nothing unsigned).
-- The disk image: BananaV.app, a link to Applications, the README and the
+- The disk image: AppleV.app, a link to Applications, the README and the
   folder of documents given (`--docs`: licenses and notices).
 """
 
@@ -127,7 +127,7 @@ def main():
 
     identity = os.environ.get("MACOS_SIGN_IDENTITY") or "-"
     os.makedirs(a.out, exist_ok=True)
-    app = os.path.join(a.out, "BananaV.app")
+    app = os.path.join(a.out, "AppleV.app")
     shutil.rmtree(app, ignore_errors=True)
     contents = os.path.join(app, "Contents")
     macos = os.path.join(contents, "MacOS")
@@ -145,7 +145,7 @@ def main():
         os.makedirs(into)
         asked.update(gather(program, os.path.abspath(prefix), into))
         per_arch.append((name, program, into))
-    exe = os.path.join(macos, "BananaV")
+    exe = os.path.join(macos, "AppleV")
     run("lipo", "-create", *[p for _, p, _ in per_arch], "-output", exe)
     libs = sorted({n for _, _, d in per_arch for n in os.listdir(d)})
     for lib in libs:
@@ -196,7 +196,7 @@ def main():
     if a.dmg:
         stage = os.path.join(work, "dmg")
         os.makedirs(stage)
-        run("ditto", app, os.path.join(stage, "BananaV.app"))
+        run("ditto", app, os.path.join(stage, "AppleV.app"))
         os.symlink("/Applications", os.path.join(stage, "Applications"))
         shutil.copy(os.path.join(HERE, "README.txt"), stage)
         if a.docs:
@@ -204,7 +204,7 @@ def main():
         dmg = os.path.join(a.out, a.dmg)
         if os.path.exists(dmg):
             os.remove(dmg)
-        run("hdiutil", "create", "-volname", f"BananaV {a.version}", "-srcfolder", stage,
+        run("hdiutil", "create", "-volname", f"AppleV {a.version}", "-srcfolder", stage,
             "-ov", "-fs", "HFS+", "-format", "UDZO", dmg)
         if identity != "-":
             run("codesign", "--force", "--sign", identity, "--timestamp", dmg)
