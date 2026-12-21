@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/brand/bananav-logo-transparent.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/brand/bananav-icon.svg">
-    <img src="docs/brand/bananav-icon.svg" alt="AppleV's logo: a banana and the bar of a V" width="168">
+    <img src="docs/brand/bananav-icon.svg" alt="AppleV's apple logo" width="168">
   </picture>
 </p>
 
@@ -14,9 +14,9 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue"></a>
-  <a href="https://github.com/acasoq-web/AppleV/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/acasoq-web/AppleV/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/JoshuaTheNewUser/AppleV/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/JoshuaTheNewUser/AppleV/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://discord.gg/vtC7Yasz98"><img alt="Chat on Discord" src="https://img.shields.io/badge/chat-Discord-5865F2"></a>
-  <a href="https://github.com/acasoq-web/AppleV/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/acasoq-web/AppleV?include_prereleases&sort=semver"></a>
+  <a href="https://github.com/JoshuaTheNewUser/AppleV/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/JoshuaTheNewUser/AppleV?include_prereleases&sort=semver"></a>
 </p>
 
 <p align="center">
@@ -55,7 +55,7 @@ often: see the
 ## Download
 
 Get the latest version from the
-**[Releases page](https://github.com/acasoq-web/AppleV/releases)**:
+**[Releases page](https://github.com/JoshuaTheNewUser/AppleV/releases)**:
 
 | System | Package | How to run |
 |---|---|---|
@@ -127,7 +127,7 @@ files (on Ubuntu: `libasound2-dev pkg-config libclang-dev libavcodec-dev
 libavformat-dev libavutil-dev libswscale-dev libswresample-dev`).
 
 ```bash
-git clone https://github.com/acasoq-web/AppleV.git
+git clone https://github.com/JoshuaTheNewUser/AppleV.git
 cd AppleV
 cargo run --release -p bananav
 ```
@@ -166,7 +166,7 @@ Contributions are welcome: bug reports, ideas, translations, tests and code.
 3. Be kind: everyone follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 Found a bug or have an idea? Open an
-[issue](https://github.com/acasoq-web/AppleV/issues/new/choose). Found a
+[issue](https://github.com/JoshuaTheNewUser/AppleV/issues/new/choose). Found a
 security problem? Report it privately, as [SECURITY.md](SECURITY.md) says.
 
 ## Support the project
