@@ -27,6 +27,10 @@ prebuilt component. The `build-std` step therefore builds the standard
 library locally. A compatible MSVC C/C++ linker and Windows SDK are required.
 See the [Rust target notes](https://doc.rust-lang.org/rustc/platform-support/win7-windows-msvc.html).
 
+## Installer
+
+The Inno Setup script now requires Windows 7 SP1 or newer (`MinVersion=6.1sp1`) instead of rejecting everything older than Windows 10.
+
 ## Current validation status
 
 This profile is an implementation starting point, not a claim of complete
