@@ -63,12 +63,12 @@ pub(crate) struct Live {
 fn input_device(name: &str) -> Option<cpal::Device> {
     let host = cpal::default_host();
     if name.is_empty() {
-        return host.default_input_device();
+        return crate::audio_device::default_input(&host);
     }
     host.input_devices()
         .ok()?
         .find(|d| d.description().is_ok_and(|x| x.name() == name))
-        .or_else(|| host.default_input_device())
+        .or_else(|| crate::audio_device::default_input(&host))
 }
 
 /// Equal-power pan of a mono sample: left and right gains.
@@ -183,7 +183,7 @@ impl Live {
                 .find(|d| d.description().is_ok_and(|x| x.name() == name))
         });
         let out_device = named
-            .or_else(|| host.default_output_device())
+            .or_else(|| crate::audio_device::default_output(&host))
             .ok_or("no audio output device")?;
         let out_config = out_device
             .default_output_config()
