@@ -21,9 +21,12 @@ The repository's **Packages** GitHub Actions workflow has a dedicated
 **Windows 7 x64 compatibility build** job. From the repository page, open
 **Actions → Packages → Run workflow** and choose **windows**. The job builds
 BananaV for `x86_64-win7-windows-msvc` with the `windows7` feature and
-uploads a `BananaV-windows7-x64` artifact. This keeps the required nightly
-Rust toolchain and standard-library build on GitHub's runner; nothing needs
-to be installed on the Windows 7 test PC.
+uploads a `BananaV-windows7-x64` build artifact and a separate
+`BananaV-windows7-x64-installer` artifact. The normal Windows installer
+continues to require Windows 10; only the separate Windows 7 installer
+accepts Windows 7 SP1. This keeps the required nightly Rust toolchain and
+standard-library build on GitHub's runner; nothing needs to be installed on
+the Windows 7 test PC.
 
 Rust does not distribute a prebuilt standard library for this Tier 3 target,
 so the job uses nightly `build-std`. A compatible MSVC linker and Windows
@@ -32,14 +35,8 @@ SDK are still required on the build runner. See the
 
 ## Installer
 
-The Inno Setup script now requires Windows 7 SP1 or newer (`MinVersion=6.1sp1`) instead of rejecting everything older than Windows 10.
+The Inno Setup script keeps the normal installer at Windows 10 (`MinVersion=10.0`) and sets `MinVersion=6.1sp1` only when building the dedicated Windows 7 installer. This avoids accidentally advertising the regular Windows executable as Windows 7-compatible.
 
 ## Current validation status
 
-The GitHub Actions job is a compile-and-package check, not a Windows 7 runtime test. The artifact must still be launched on Windows 7 SP1 x64 and exercised with real media, audio devices, plug-ins, and export.
-
-This profile is an implementation starting point, not a claim of complete
-Windows 7 compatibility. It still needs a successful build, a launch test on
-Windows 7 SP1 x64, and functional tests for project editing, media decode,
-audio, effects/plugins, and export. Vulkan availability depends on the
-installed graphics driver; OpenGL is the fallback.
+The GitHub Actions job is a compile-and-package check, not a Windows 7 runtime test. The installer and executable must still be launched on Windows 7 SP1 x64 and exercised with real media, audio devices, plug-ins, and export. Vulkan availability depends on the installed graphics driver; OpenGL is the fallback.
