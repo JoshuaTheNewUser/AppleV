@@ -1,6 +1,6 @@
 # Windows 7 SP1 x64 compatibility
 
-BananaV has an opt-in Windows 7 build profile. It is deliberately separate
+AppleV has an opt-in Windows 7 build profile. It is deliberately separate
 from the normal Windows build so Windows 10 and newer keep their existing
 graphics selection and DPI behavior.
 
@@ -30,9 +30,9 @@ The `windows7` feature:
 The repository's **Packages** GitHub Actions workflow has a dedicated
 **Windows 7 x64 compatibility build** job. From the repository page, open
 **Actions → Packages → Run workflow** and choose **windows**. The job builds
-BananaV for `x86_64-win7-windows-msvc` with the `windows7` feature and
-uploads a `BananaV-windows7-x64` build artifact and a separate
-`BananaV-windows7-x64-installer` artifact. The normal Windows installer
+AppleV for `x86_64-win7-windows-msvc` with the `windows7` feature and
+uploads a `AppleV-windows7-x64` build artifact and a separate
+`AppleV-windows7-x64-installer` artifact. The normal Windows installer
 continues to require Windows 10; only the separate Windows 7 installer
 accepts Windows 7 SP1. This keeps the required nightly Rust toolchain and
 standard-library build on GitHub's runner; nothing needs to be installed on
