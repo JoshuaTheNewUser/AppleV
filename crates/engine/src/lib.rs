@@ -8,6 +8,7 @@
 
 mod accel;
 mod audio_sync;
+mod audio_device;
 mod beat_detection;
 mod capture;
 mod ducking;
@@ -502,7 +503,7 @@ impl Engine {
         use cpal::traits::{DeviceTrait, HostTrait};
         let host = cpal::default_host();
         let name_of = |d: &cpal::Device| d.description().ok().map(|d| d.name().to_string());
-        let default = host.default_output_device().and_then(|d| name_of(&d));
+        let default = crate::audio_device::default_output(&host).and_then(|d| name_of(&d));
         let mut out: Vec<(String, bool)> = host
             .output_devices()
             .map(|devices| {
