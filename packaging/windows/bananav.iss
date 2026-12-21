@@ -86,3 +86,6 @@ Root: HKA; Subkey: "Software\Classes\AppleV.Project\shell\open\command"; ValueTy
 
 [Run]
 Filename: "{app}\AppleV.exe"; Description: "{cm:LaunchProgram,AppleV}"; Flags: nowait postinstall skipifsilent
+
+[InstallDelete]
+Type: files; Name: "{app}\bananav.exe"
