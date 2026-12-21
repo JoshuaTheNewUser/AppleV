@@ -1,6 +1,6 @@
-; BananaV's Windows installer (Inno Setup 6). For one user, no administrator
-; needed: it goes to %LOCALAPPDATA%\Programs\BananaV, with a shortcut in the
-; Start menu, one on the desktop if wanted, and BananaV's project files opening
+; AppleV's Windows installer (Inno Setup 6).
+; Per-user installation in %LOCALAPPDATA%\Programs\AppleV.
+; Creates Start menu and optional desktop shortcuts.
 ; in it. Uninstalling leaves the user's settings and projects where they are.
 ;
 ; Built by .github/workflows/package.yml:
@@ -33,7 +33,7 @@ DefaultGroupName=AppleV
 DisableProgramGroupPage=yes
 DisableDirPage=auto
 PrivilegesRequired=lowest
-MinVersion=10.0
+MinVersion=6.1sp1
 #if Arch == "arm64"
 ArchitecturesAllowed=arm64
 ArchitecturesInstallIn64BitMode=arm64
