@@ -28,6 +28,7 @@ pub mod fx_automation;
 mod history;
 pub mod input_busses;
 pub mod interchange;
+pub mod kmproject;
 mod markers;
 pub mod mask;
 mod mask_raster;
