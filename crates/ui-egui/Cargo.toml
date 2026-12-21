@@ -11,7 +11,7 @@ publish.workspace = true
 layer = 6
 
 [features]
-windows7 = ["bv-platform/windows7"]
+windows7 = ["bv-platform/windows7", "bv-engine/windows7"]
 
 [dependencies]
 bv-core.workspace = true
