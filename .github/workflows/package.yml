@@ -164,6 +164,21 @@ jobs:
           Copy-Item packaging/windows/README.txt dist-windows7/
           Copy-Item LICENSE dist-windows7/LICENSE.txt
           "Windows 7 SP1 x64 experimental build. Hardware acceleration depends on compatible Vulkan drivers; OpenGL and CPU paths are fallbacks." | Set-Content dist-windows7/WINDOWS-7-README.txt
+      - name: Build the Windows 7 installer
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path Cargo.toml -Pattern '^version = "(.*)"').Matches[0].Groups[1].Value
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup --no-progress -y }
+          if (-not (Test-Path $iscc)) { throw "Inno Setup compiler was not found" }
+          New-Item -ItemType Directory -Force dist-windows7-setup | Out-Null
+          & $iscc /Qp "/DWindows7=1" "/DAppVersion=$version" "/DArch=x64" "/DFiles=$PWD\dist-windows7" "/O$PWD\dist-windows7-setup" "/FBananaV-windows7-x64-setup" packaging\windows\bananav.iss
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BananaV-windows7-x64-installer
+          path: dist-windows7-setup/BananaV-windows7-x64-setup.exe
+          retention-days: 30
       - uses: actions/upload-artifact@v4
         with:
           name: BananaV-windows7-x64
