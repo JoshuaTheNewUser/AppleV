@@ -1,12 +1,12 @@
-BananaV — video editor (Windows)
+AppleV — video editor (Windows)
 ================================
 
 - Website: https://bananav-editor.github.io/
 - Help and community: https://discord.gg/vtC7Yasz98
 
-The installer (BananaV-...-setup.exe) puts BananaV in your Start menu, with
+The installer (AppleV-...-setup.exe) puts AppleV in your Start menu, with
 no administrator password, and Settings > Apps uninstalls it. The zip needs
-no installation: unpack it anywhere and run BananaV.exe. The builds are not
+no installation: unpack it anywhere and run AppleV.exe. The builds are not
 signed yet, so Windows may warn about an unknown publisher the first time
 ("More info", then "Run anyway").
 
@@ -18,29 +18,29 @@ Requirements
   Windows "N" editions, install the Media Feature Pack.
 
 Command line and AI agents
-- bananav-cli.exe, beside BananaV.exe, is BananaV's command line: from a
-  terminal, "bananav-cli help" lists its commands (project info, render,
+- applev-cli.exe, beside AppleV.exe, is AppleV's command line: from a
+  terminal, "applev-cli help" lists its commands (project info, render,
   a frame as a picture, every editing tool). Its results come as JSON.
 - AI agents edit projects through the Model Context Protocol: their
-  program starts "BananaV.exe mcp" (a project of their own), or
-  "BananaV.exe mcp --live" for the project open in BananaV once
-  Options > BananaV Mods > AI agents is on (its "Copy MCP configuration"
+  program starts "AppleV.exe mcp" (a project of their own), or
+  "AppleV.exe mcp --live" for the project open in AppleV once
+  Options > AppleV Mods > AI agents is on (its "Copy MCP configuration"
   button gives the settings). Only programs on this computer connect.
 
 Settings
 - Your settings (recent projects, window layouts, language, toolbars,
   keyboard maps, presets, video templates) are kept in
-  %APPDATA%\BananaV\. Delete that folder to start over with the defaults.
+  %APPDATA%\AppleV\. Delete that folder to start over with the defaults.
 - The interface is in English; Options › Preferences › Language switches
   it to Brazilian Portuguese.
 
 License
-- BananaV is free software: you can redistribute it and/or modify it
+- AppleV is free software: you can redistribute it and/or modify it
   under the terms of the GNU General Public License as published by the
   Free Software Foundation, either version 3 of the License, or (at your
   option) any later version (LICENSE.txt, beside this file). It comes
   with ABSOLUTELY NO WARRANTY.
-- Its source code is at https://github.com/acasoq-web/BananaV.
+- Its source code is at https://github.com/JoshuaTheNewUser/AppleV.
 - The open-source libraries it is built with, and their licenses, are in
   THIRD-PARTY-NOTICES.txt, beside this file.
 
