@@ -37,6 +37,7 @@ impl Graphics {
     /// The interface to try after a start that ended early on this one.
     fn next(self) -> Option<Graphics> {
         match self {
+            Graphics::Preferred if cfg!(all(windows, feature = "windows7")) => Some(Graphics::OpenGl),
             Graphics::Preferred if cfg!(windows) => Some(Graphics::Vulkan),
             Graphics::Preferred if cfg!(target_os = "linux") => Some(Graphics::OpenGl),
             Graphics::Vulkan => Some(Graphics::OpenGl),
@@ -47,6 +48,7 @@ impl Graphics {
     /// Its name, as the logs and the notice say it.
     pub(crate) fn name(self) -> &'static str {
         match self {
+            Graphics::Preferred if cfg!(all(windows, feature = "windows7")) => "Vulkan",
             Graphics::Preferred if cfg!(windows) => "DirectX 12",
             Graphics::Preferred if cfg!(target_os = "macos") => "Metal",
             Graphics::Preferred | Graphics::Vulkan => "Vulkan",
@@ -61,6 +63,7 @@ impl Graphics {
         match self {
             // Windows' own way to the screen: with monitors on two cards,
             // a window dragged from one to the other stays smooth.
+            Graphics::Preferred if cfg!(all(windows, feature = "windows7")) => Some(Backends::VULKAN),
             Graphics::Preferred if cfg!(windows) => Some(Backends::DX12 | Backends::GL),
             Graphics::Preferred => None,
             Graphics::Vulkan => Some(Backends::VULKAN),
@@ -71,6 +74,7 @@ impl Graphics {
     /// The interfaces the card compositing video opens through.
     fn video(self) -> bv_engine::GpuInterfaces {
         match self {
+            Graphics::Preferred if cfg!(all(windows, feature = "windows7")) => bv_engine::GpuInterfaces::Vulkan,
             Graphics::Preferred => bv_engine::GpuInterfaces::All,
             Graphics::Vulkan => bv_engine::GpuInterfaces::Vulkan,
             Graphics::OpenGl => bv_engine::GpuInterfaces::None,
