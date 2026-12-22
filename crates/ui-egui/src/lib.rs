@@ -230,7 +230,7 @@ pub fn run() -> eframe::Result {
     // macOS: Quit and the files Finder opens get BananaV's answers.
     bv_platform::before_run();
     let mut viewport = egui::ViewportBuilder::default()
-        .with_title("BananaV")
+        .with_title("AppleV")
         .with_inner_size([1600.0, 960.0])
         .with_min_inner_size([1024.0, 640.0]);
     viewport = if cfg!(target_os = "macos") {
@@ -263,7 +263,7 @@ pub fn run() -> eframe::Result {
         ..Default::default()
     };
     let ran = eframe::run_native(
-        "BananaV",
+        "AppleV",
         options,
         Box::new(|cc| {
             theme::apply(&cc.egui_ctx);
