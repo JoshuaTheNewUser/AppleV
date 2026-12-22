@@ -1,16 +1,16 @@
+
 # BananaV's checks on GitHub's machines.
 #
 # Every push to main: Linux x64 runs `cargo xtask ci` (rustfmt, layers,
-# clippy, tests, wasm). The full run — Linux ARM64 and Windows ARM64 too —
-# only when started by hand (Actions › CI › Run workflow), to spare the
-# account's minutes; macOS (Apple's chips and Intel) by hand too, with
-# `-f macos=true` (a private repository pays the most for its minutes; a
-# public one, nothing). Windows x64 is checked on the development computer.
+# clippy, tests, wasm). By hand (Actions > CI > Run workflow), choose
+# the platforms to check: Windows x64, Linux/Windows ARM64, and macOS
+# (Apple's chips and Intel).
 #
-# Started by hand with a crate's name (`gh workflow run ci.yml --ref <branch>
-# -f crate=bv-mf`), each machine checks and tests only that crate: quick
-# rounds while working on one part. `-f ignored=true` runs its ignored tests
-# too (the media oracles, which compare with the ffmpeg tool).
+# With a crate's name, each selected machine checks and tests only that
+# crate. With ignored=true, ignored tests run too (the media oracles).
+#
+# Windows x64 uses Windows Server 2022. This is a normal Windows x64
+# CI check, not proof of Windows 7 compatibility.
 
 name: CI
 
@@ -19,6 +19,14 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
+      linux-x64:
+        description: "Check Linux x64"
+        type: boolean
+        default: true
+      windows-x64:
+        description: "Check Windows x64"
+        type: boolean
+        default: false
       full:
         description: "Also check Linux ARM64 and Windows ARM64"
         type: boolean
@@ -32,7 +40,7 @@ on:
         type: string
         default: ""
       ignored:
-        description: "With a crate: its ignored tests too (the media oracles; Linux x64 gets ffmpeg)"
+        description: "With a crate: its ignored tests too (the media oracles)"
         type: boolean
         default: false
       test:
@@ -47,12 +55,8 @@ concurrency:
 env:
   CARGO_TERM_COLOR: always
   CARGO_INCREMENTAL: "0"
-  # No debug info: smaller caches, faster links.
   CARGO_PROFILE_DEV_DEBUG: "0"
   RUST_BACKTRACE: "1"
-  # ALSA for sound and MIDI; FFmpeg's libraries (and pkg-config and libclang
-  # to bind them) for media; Mesa's software Vulkan (lavapipe) for the
-  # graphics card tests.
   LINUX_PACKAGES: >-
     libasound2-dev pkg-config libclang-dev
     libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libswresample-dev
@@ -61,26 +65,32 @@ env:
 jobs:
   linux-x64:
     name: Linux x64
+    if: github.event_name != 'workflow_dispatch' || inputs.linux-x64
     runs-on: ubuntu-24.04
-    # A test that hangs ends the run here, not after GitHub's six hours.
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
+
       - name: System libraries
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends $LINUX_PACKAGES
+
       - name: The ffmpeg tool (media oracles)
         if: inputs.ignored
         run: sudo apt-get install -y --no-install-recommends ffmpeg
+
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy, rustfmt
           targets: wasm32-unknown-unknown
+
       - uses: Swatinem/rust-cache@v2
+
       - name: Everything
         if: inputs.crate == ''
         run: cargo xtask ci
+
       - name: One crate
         if: inputs.crate != ''
         env:
@@ -95,14 +105,14 @@ jobs:
           else
             cargo test -p "$CRATE" "$@" --no-fail-fast
           fi
+
       - name: X11 services, on a virtual X server
         if: inputs.crate == '' || inputs.crate == 'bv-platform'
         run: |
           sudo apt-get install -y --no-install-recommends xvfb xauth
           xvfb-run -a cargo test -p bv-platform --quiet
+
       - name: Keep FFmpeg's bindings
-        # The Rust declarations generated from this machine's FFmpeg headers:
-        # to check the FFmpeg code from a computer without them.
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -111,6 +121,39 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
+  windows-x64:
+    name: Windows x64
+    if: github.event_name == 'workflow_dispatch' && inputs.windows-x64
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Check and test
+        shell: bash
+        env:
+          CRATE: ${{ inputs.crate }}
+          IGNORED: ${{ inputs.ignored }}
+          TEST: ${{ inputs.test }}
+        run: |
+          if [ -n "$CRATE" ]; then set -- -p "$CRATE"; else set -- --workspace; fi
+
+          cargo clippy "$@" --all-targets -- -D warnings
+
+          if [ -n "$TEST" ]; then set -- "$@" --test "$TEST"; fi
+
+          if [ "$IGNORED" = "true" ]; then
+            cargo test "$@" --no-fail-fast -- --include-ignored --nocapture
+          else
+            cargo test "$@" --quiet --no-fail-fast
+          fi
+
   linux-arm64:
     name: Linux ARM64
     if: github.event_name == 'workflow_dispatch' && inputs.full
@@ -118,18 +161,24 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
+
       - name: System libraries
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends $LINUX_PACKAGES
+
       - name: The ffmpeg tool (media oracles)
         if: inputs.ignored
         run: sudo apt-get install -y --no-install-recommends ffmpeg
+
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
+
       - uses: Swatinem/rust-cache@v2
+
       - name: Check and test
+        shell: bash
         env:
           CRATE: ${{ inputs.crate }}
           IGNORED: ${{ inputs.ignored }}
@@ -151,10 +200,13 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
+
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
+
       - uses: Swatinem/rust-cache@v2
+
       - name: Check and test
         shell: bash
         env:
@@ -183,36 +235,37 @@ jobs:
           - arch: x86_64
             runner: macos-15-intel
     runs-on: ${{ matrix.runner }}
-    # GitHub's Intel Macs are virtual machines with a virtual graphics card
-    # and no media engine (the processor-versus-card comparisons stray
-    # there, screen recording falls to Apple's software encoder): their
-    # run is told, not required.
     continue-on-error: ${{ matrix.arch == 'x86_64' }}
-    # FFmpeg built when its cache is new, then everything: longer.
     timeout-minutes: 100
     env:
       MACOSX_DEPLOYMENT_TARGET: "11.0"
     steps:
       - uses: actions/checkout@v5
+
       - name: Tools
         run: brew install nasm meson ninja cmake pkgconf
+
       - name: FFmpeg (kept)
-        # The packages' own (package.yml keeps it under the same key).
         id: ffmpeg
         uses: actions/cache@v4
         with:
           path: ffmpeg-lgpl
           key: ffmpeg-macos-${{ matrix.arch }}-${{ hashFiles('packaging/macos/build_ffmpeg.sh') }}
+
       - name: FFmpeg (built)
         if: steps.ffmpeg.outputs.cache-hit != 'true'
         run: sh packaging/macos/build_ffmpeg.sh "$PWD/ffmpeg-lgpl"
+
       - name: The ffmpeg tool (media oracles)
         if: inputs.ignored
         run: brew install ffmpeg
+
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
+
       - uses: Swatinem/rust-cache@v2
+
       - name: Check and test
         env:
           CRATE: ${{ inputs.crate }}
@@ -222,6 +275,7 @@ jobs:
         run: |
           export PKG_CONFIG_PATH="$PWD/ffmpeg-lgpl/lib/pkgconfig"
           export DYLD_FALLBACK_LIBRARY_PATH="$PWD/ffmpeg-lgpl/lib"
+
           if [ -n "$CRATE" ]; then set -- -p "$CRATE"; else set -- --workspace; fi
           cargo clippy "$@" --all-targets -- -D warnings
           if [ -n "$TEST" ]; then set -- "$@" --test "$TEST"; fi
@@ -230,9 +284,8 @@ jobs:
           else
             cargo test "$@" --quiet --no-fail-fast
           fi
+
       - name: Crash reports
-        # What macOS wrote of a test process that died (its threads'
-        # stacks): the crashed thread's frames here, the reports kept.
         if: failure()
         run: |
           mkdir -p target/crash-reports
@@ -243,6 +296,7 @@ jobs:
             echo "== $f"
             python3 packaging/macos/crash_report.py "$f" || true
           done
+
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
@@ -250,8 +304,8 @@ jobs:
           path: target/crash-reports
           retention-days: 7
           if-no-files-found: ignore
+
       - name: The interface's pictures
-        # What the screenshot tests draw (target/telas), drawn by Metal.
         if: inputs.crate == '' || inputs.crate == 'bv-ui-egui'
         continue-on-error: true
         env:
@@ -260,6 +314,7 @@ jobs:
           export PKG_CONFIG_PATH="$PWD/ffmpeg-lgpl/lib/pkgconfig"
           export DYLD_FALLBACK_LIBRARY_PATH="$PWD/ffmpeg-lgpl/lib"
           cargo test -p bv-ui-egui --test telas -- --ignored --quiet
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
