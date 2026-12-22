@@ -122,6 +122,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends $LINUX_PACKAGES
+      - name: The ffmpeg tool (media oracles)
+        if: inputs.ignored
+        run: sudo apt-get install -y --no-install-recommends ffmpeg
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
@@ -129,10 +132,17 @@ jobs:
       - name: Check and test
         env:
           CRATE: ${{ inputs.crate }}
+          IGNORED: ${{ inputs.ignored }}
+          TEST: ${{ inputs.test }}
         run: |
           if [ -n "$CRATE" ]; then set -- -p "$CRATE"; else set -- --workspace; fi
           cargo clippy "$@" --all-targets -- -D warnings
-          cargo test "$@" --quiet --no-fail-fast
+          if [ -n "$TEST" ]; then set -- "$@" --test "$TEST"; fi
+          if [ "$IGNORED" = "true" ]; then
+            cargo test "$@" --no-fail-fast -- --include-ignored --nocapture
+          else
+            cargo test "$@" --quiet --no-fail-fast
+          fi
 
   windows-arm64:
     name: Windows ARM64
@@ -149,10 +159,17 @@ jobs:
         shell: bash
         env:
           CRATE: ${{ inputs.crate }}
+          IGNORED: ${{ inputs.ignored }}
+          TEST: ${{ inputs.test }}
         run: |
           if [ -n "$CRATE" ]; then set -- -p "$CRATE"; else set -- --workspace; fi
           cargo clippy "$@" --all-targets -- -D warnings
-          cargo test "$@" --quiet --no-fail-fast
+          if [ -n "$TEST" ]; then set -- "$@" --test "$TEST"; fi
+          if [ "$IGNORED" = "true" ]; then
+            cargo test "$@" --no-fail-fast -- --include-ignored --nocapture
+          else
+            cargo test "$@" --quiet --no-fail-fast
+          fi
 
   macos:
     name: macOS ${{ matrix.arch }}
