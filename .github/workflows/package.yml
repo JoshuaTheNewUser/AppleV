@@ -212,6 +212,83 @@ jobs:
           path: dist-setup/${{ env.NAME }}-setup.exe
           retention-days: 30
 
+
+  windows7-audit:
+    name: Windows 7 compatibility audit (x64)
+    if: inputs.platforms == 'all' || inputs.platforms == 'windows'
+    runs-on: windows-2022
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: windows7-audit
+
+      # Build the same x64 application, then inspect its actual PE imports.
+      # This is an audit, not proof of Windows 7 runtime compatibility.
+      - name: Build AppleV for dependency inspection
+        env:
+          RUSTFLAGS: -C target-feature=+crt-static
+        run: cargo build --release -p bananav -p bananav-cli
+
+      - name: Inspect imported Windows DLLs and APIs
+        shell: pwsh
+        run: |
+          python -m pip install --disable-pip-version-check pefile
+
+          @'
+          import pefile
+          from pathlib import Path
+
+          files = [
+              Path("target/release/bananav.exe"),
+              Path("target/release/bananav-cli.exe"),
+          ]
+
+          lines = [
+              "AppleV Windows 7 compatibility audit",
+              "This report lists direct PE imports only.",
+              "It does NOT prove that the application or its dependencies run on Windows 7.",
+              "",
+          ]
+
+          for path in files:
+              if not path.exists():
+                  raise SystemExit(f"Missing executable: {path}")
+              pe = pefile.PE(str(path))
+              lines.append(f"## {path}")
+              if not hasattr(pe, "DIRECTORY_ENTRY_IMPORT"):
+                  lines.append("No ordinary import table found.")
+              else:
+                  for entry in pe.DIRECTORY_ENTRY_IMPORT:
+                      dll = entry.dll.decode("ascii", errors="replace")
+                      names = []
+                      for symbol in entry.imports:
+                          if symbol.name:
+                              names.append(symbol.name.decode("ascii", errors="replace"))
+                          else:
+                              names.append(f"ordinal {symbol.ordinal}")
+                      lines.append(f"{dll}:")
+                      lines.extend(f"  {name}" for name in names)
+              lines.append("")
+
+          output = Path("windows7-import-report.txt")
+          output.write_text("\n".join(lines), encoding="utf-8")
+          print(output.read_text(encoding="utf-8"))
+          '@ | Set-Content -Encoding utf8 inspect_imports.py
+
+          python inspect_imports.py
+
+      - name: Upload Windows 7 dependency report
+        uses: actions/upload-artifact@v4
+        with:
+          name: AppleV-Windows7-compatibility-audit
+          path: windows7-import-report.txt
+          retention-days: 30
+
   linux:
     name: Linux ${{ matrix.arch }}
     if: inputs.platforms == 'all' || inputs.platforms == 'linux'
